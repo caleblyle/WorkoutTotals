@@ -6,4 +6,5 @@ data class DashboardModel(
     val totalRunDistanceInMiles: Double = 0.0,
     val longestRunDistanceInMiles: Double = 0.0,
     val isLoading: Boolean = true,
+    val errorMessage: String? = null,
 )

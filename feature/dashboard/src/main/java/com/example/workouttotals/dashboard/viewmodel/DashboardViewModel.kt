@@ -31,6 +31,10 @@ class DashboardViewModel @Inject constructor(
     suspend fun readActivities() {
         if (!healthConnectManager.hasPermissions()) {
             healthConnectManager.requestPermissionsActivityContract()
+            _uiState.update { it.copy(
+                isLoading = false,
+                errorMessage = "Please grant permissions to Health Connect"
+            ) }
             return
         }
 

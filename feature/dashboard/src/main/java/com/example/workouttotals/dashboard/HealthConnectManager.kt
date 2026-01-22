@@ -33,7 +33,7 @@ class HealthConnectManager(private val context: Context) {
         return PermissionController.createRequestPermissionResultContract()
     }
 
-    suspend fun getActivities(): DashboardModel? {
+    suspend fun getActivities(): DashboardModel {
         try {
             val startDate = Instant.parse("2025-01-01T00:00:00.00Z")
             val endDate = Instant.parse("2025-12-31T23:59:59.00Z")
@@ -73,8 +73,11 @@ class HealthConnectManager(private val context: Context) {
         }
         catch (ex: Exception) {
             Log.i("readActivities", ex.message ?: "Unknown error")
+            return DashboardModel(
+                isLoading = false,
+                errorMessage = ex.message ?: "Unknown error"
+            )
         }
-        return null
     }
 
 }

@@ -35,10 +35,10 @@ fun DashboardScreen(
 @Composable
 fun DashboardContent(state: DashboardModel, modifier: Modifier = Modifier) {
     Box(modifier = modifier) {
-        if (state.isLoading) {
-            LoadingScreen()
-        } else {
-            DashboardScreenContent(state)
+        when {
+            state.isLoading -> LoadingScreen()
+            state.errorMessage != null -> ErrorScreen(text = state.errorMessage)
+            else -> DashboardScreenContent(state)
         }
     }
 }
@@ -50,6 +50,16 @@ fun LoadingScreen() {
         contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator()
+    }
+}
+
+@Composable
+fun ErrorScreen(text: String) {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text)
     }
 }
 
@@ -109,6 +119,14 @@ fun DashboardValue(
 private fun DashboardLoadingPreview() {
     DashboardContent(
         state = DashboardModel(isLoading = true)
+    )
+}
+
+@Preview
+@Composable
+private fun DashboardErrorPreview() {
+    DashboardContent(
+        state = DashboardModel(errorMessage = "There was an unknown error")
     )
 }
 
